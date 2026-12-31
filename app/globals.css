@@ -1622,3 +1622,33 @@ html, body {
     height: 220px;
   }
 }
+@media (max-width: 760px) {
+  main :is(div, section, article, ul, li, p, span, a, button) {
+    min-width: 0;
+  }
+
+  main [class*="grid"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  main [class*="grid"] > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stock-card {
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  :is(.reason-pill, .reason) {
+    max-width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+}
