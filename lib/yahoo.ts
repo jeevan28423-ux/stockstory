@@ -1,7 +1,7 @@
 import YahooFinance from "yahoo-finance2";
 import { unstable_cache } from "next/cache";
 import { CACHE_TTL_SECONDS, TRACKED_STOCKS, type TrackedStock } from "./constants";
-import type { ChartPoint, Performance, Stock } from "./types";
+import type { ChartPoint, Performance, Stock, StockStats } from "./types";
 
 const yahooFinance = new YahooFinance();
 
@@ -16,6 +16,15 @@ type QuoteSummary = {
 type StockCharts = {
   intraday: ChartPoint[];
   daily: ChartPoint[];
+};
+
+type StatsSource = {
+  regularMarketDayHigh?: unknown;
+  regularMarketDayLow?: unknown;
+  fiftyTwoWeekHigh?: unknown;
+  fiftyTwoWeekLow?: unknown;
+  regularMarketVolume?: unknown;
+  marketCap?: unknown;
 };
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -36,13 +45,27 @@ function round2(value: number): number {
   return Math.round(value * 100) / 100;
 }
 
+function optionalNumber(value: unknown): number | null {
+  return isNumber(value) ? round2(value) : null;
+}
+
+function readStats(quote: object): StockStats {
+  const source = quote as StatsSource;
+  return {
+    dayHigh: optionalNumber(source.regularMarketDayHigh),
+    dayLow: optionalNumber(source.regularMarketDayLow),
+    week52High: optionalNumber(source.fiftyTwoWeekHigh),
+    week52Low: optionalNumber(source.fiftyTwoWeekLow),
+    volume: optionalNumber(source.regularMarketVolume),
+    marketCap: optionalNumber(source.marketCap),
+  };
+}
+
 async function fetchQuotes(symbols: string[]): Promise<Record<string, QuoteSummary>> {
   const quotes = await yahooFinance.quote(symbols);
   const summaries: Record<string, QuoteSummary> = {};
-
   for (const quote of quotes) {
     const { symbol, regularMarketPrice, regularMarketChange, regularMarketChangePercent } = quote;
-
     if (
       !isNumber(regularMarketPrice) ||
       !isNumber(regularMarketChange) ||
@@ -50,14 +73,12 @@ async function fetchQuotes(symbols: string[]): Promise<Record<string, QuoteSumma
     ) {
       continue;
     }
-
     summaries[symbol] = {
       price: regularMarketPrice,
       change: regularMarketChange,
       changePercent: regularMarketChangePercent,
     };
   }
-
   return summaries;
 }
 
@@ -68,9 +89,7 @@ async function fetchPoints(
 ): Promise<ChartPoint[]> {
   const period2 = new Date();
   const period1 = new Date(period2.getTime() - days * DAY_MS);
-
   const result = await yahooFinance.chart(ticker, { period1, period2, interval });
-
   return result.quotes.flatMap((point) =>
     isNumber(point.close)
       ? [{ time: new Date(point.date).toISOString(), close: round2(point.close) }]
@@ -83,7 +102,6 @@ async function fetchCharts(ticker: string): Promise<StockCharts> {
     fetchPoints(ticker, 7, "5m"),
     fetchPoints(ticker, 365, "1d"),
   ]);
-
   return { intraday, daily };
 }
 
@@ -106,11 +124,9 @@ function lastDays(points: ChartPoint[], days: number): ChartPoint[] {
 
 function toPerformance(points: ChartPoint[]): Performance {
   if (points.length < 2) return { changePercent: 0, points };
-
   const first = points[0].close;
   const last = points[points.length - 1].close;
   const changePercent = first === 0 ? 0 : round2(((last - first) / first) * 100);
-
   return { changePercent, points };
 }
 
@@ -141,49 +157,43 @@ async function loadSnapshots(): Promise<StockSnapshot[]> {
   const quotes = await fetchQuotes(TRACKED_STOCKS.map((stock) => stock.ticker));
   const snapshots: StockSnapshot[] = [];
   let chartFailures = 0;
-
   for (const stock of TRACKED_STOCKS) {
     const quote = quotes[stock.ticker];
     if (!quote) continue;
-
     let charts: StockCharts = { intraday: [], daily: [] };
-
     try {
       charts = await fetchCharts(stock.ticker);
     } catch (error) {
       chartFailures += 1;
       console.error(`Chart failed for ${stock.ticker}:`, error);
     }
-
     snapshots.push(buildStock(stock, quote, charts));
     await sleep(REQUEST_GAP_MS);
   }
-
   if (snapshots.length === 0) {
     throw new Error("Yahoo Finance returned no stock quotes");
   }
-
   if (chartFailures > snapshots.length / 2) {
     throw new Error("Yahoo Finance rejected most chart requests");
   }
-
   return snapshots;
 }
 
 export const getStockSnapshots = unstable_cache(loadSnapshots, ["stock-snapshots"], {
   revalidate: CACHE_TTL_SECONDS,
 });
+
 const INDIAN_SUFFIX = /\.(NS|BO)$/;
 
 const REFERENCE_INDIAN =
   TRACKED_STOCKS.find((stock) => INDIAN_SUFFIX.test(stock.ticker)) ?? TRACKED_STOCKS[0];
+
 const REFERENCE_US =
   TRACKED_STOCKS.find((stock) => !INDIAN_SUFFIX.test(stock.ticker)) ?? TRACKED_STOCKS[0];
 
 async function loadSingleSnapshot(ticker: string): Promise<StockSnapshot | null> {
   const [quote] = await yahooFinance.quote([ticker]);
   if (!quote) return null;
-
   const { regularMarketPrice, regularMarketChange, regularMarketChangePercent } = quote;
   if (
     !isNumber(regularMarketPrice) ||
@@ -192,7 +202,6 @@ async function loadSingleSnapshot(ticker: string): Promise<StockSnapshot | null>
   ) {
     return null;
   }
-
   const reference = INDIAN_SUFFIX.test(ticker) ? REFERENCE_INDIAN : REFERENCE_US;
   const stock: TrackedStock = {
     ...reference,
@@ -200,16 +209,18 @@ async function loadSingleSnapshot(ticker: string): Promise<StockSnapshot | null>
     name: quote.longName ?? quote.shortName ?? ticker,
   };
   const charts = await fetchCharts(ticker);
-
-  return buildStock(
-    stock,
-    {
-      price: regularMarketPrice,
-      change: regularMarketChange,
-      changePercent: regularMarketChangePercent,
-    },
-    charts,
-  );
+  return {
+    ...buildStock(
+      stock,
+      {
+        price: regularMarketPrice,
+        change: regularMarketChange,
+        changePercent: regularMarketChangePercent,
+      },
+      charts,
+    ),
+    stats: readStats(quote),
+  };
 }
 
 export const getSingleSnapshot = unstable_cache(loadSingleSnapshot, ["single-snapshot"], {

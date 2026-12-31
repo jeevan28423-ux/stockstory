@@ -1,3 +1,7 @@
+"use client";
+
+import { useEffect, useRef } from "react";
+
 const TILE_WIDTH = 1200;
 const HEIGHT = 400;
 const POINTS = 120;
@@ -76,8 +80,20 @@ const AREA = `${LINE} L${TOTAL_WIDTH} ${HEIGHT} L0 ${HEIGHT} Z`;
 const STOPS = buildStops();
 
 export function HeroBackdrop() {
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(([entry]) => {
+      root.classList.toggle("hb-paused", !entry.isIntersecting);
+    });
+    observer.observe(root);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="hb" aria-hidden="true">
+    <div className="hb" ref={rootRef} aria-hidden="true">
       <div className="hb-grid" />
       <svg
         className="hb-svg"
@@ -102,10 +118,7 @@ export function HeroBackdrop() {
           d={AREA}
           style={{ fill: "url(#hb-grad)", fillOpacity: 0.1, stroke: "none" }}
         />
-        <path
-          d={LINE}
-          style={{ fill: "none", stroke: "url(#hb-grad)" }}
-        />
+        <path d={LINE} style={{ fill: "none", stroke: "url(#hb-grad)" }} />
       </svg>
     </div>
   );

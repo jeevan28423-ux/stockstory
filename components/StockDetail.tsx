@@ -2,7 +2,9 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import KeyStats from "@/components/KeyStats";
 import NewsItem from "@/components/NewsItem";
+import Peers from "@/components/Peers";
 import PillGroup from "@/components/PillGroup";
 import StockCard from "@/components/StockCard";
 import { DEFAULT_TIMEFRAME, TIMEFRAMES } from "@/lib/constants";
@@ -17,9 +19,7 @@ type GroupProps = {
 
 function NewsGroup({ title, articles }: GroupProps) {
   const [visible, setVisible] = useState(PAGE_SIZE);
-
   if (articles.length === 0) return null;
-
   return (
     <div className="news-group">
       <h3 className="news-subtitle">{title}</h3>
@@ -47,9 +47,10 @@ type Props = {
   stock: Stock;
   latest: NewsArticle[];
   earlier: NewsArticle[];
+  peers: Stock[];
 };
 
-export default function StockDetail({ stock, latest, earlier }: Props) {
+export default function StockDetail({ stock, latest, earlier, peers }: Props) {
   const [timeframe, setTimeframe] = useState<Timeframe>(DEFAULT_TIMEFRAME);
   const hasNews = latest.length + earlier.length > 0;
 
@@ -69,6 +70,7 @@ export default function StockDetail({ stock, latest, earlier }: Props) {
 
       <div className="stock-detail">
         <StockCard stock={stock} timeframe={timeframe} />
+        <KeyStats stock={stock} />
       </div>
 
       <h2 className="section-title detail-news-title">
@@ -85,6 +87,8 @@ export default function StockDetail({ stock, latest, earlier }: Props) {
           No news found for {stock.name} right now. Try again in a few minutes.
         </p>
       )}
+
+      <Peers category={stock.category} stocks={peers} />
     </>
   );
 }

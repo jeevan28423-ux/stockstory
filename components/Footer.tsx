@@ -5,6 +5,7 @@ const EXPLORE = [
   { label: "Popular stocks", href: "/" },
   { label: "My watchlist", href: "/watchlist" },
   { label: "FAQ", href: "/faq" },
+  { label: "About", href: "/about" },
 ];
 
 const QUICK = [
@@ -42,7 +43,6 @@ export default function Footer() {
             Prices refresh every ~20 min
           </span>
         </div>
-
         <div className="sf-col">
           <h4 className="sf-heading">Explore</h4>
           <ul className="sf-links">
@@ -53,7 +53,6 @@ export default function Footer() {
             ))}
           </ul>
         </div>
-
         <div className="sf-col">
           <h4 className="sf-heading">Quick look</h4>
           <div className="sf-chips">
@@ -64,7 +63,6 @@ export default function Footer() {
             ))}
           </div>
         </div>
-
         <div className="sf-col">
           <h4 className="sf-heading">About the data</h4>
           <ul className="sf-links sf-plain">
@@ -84,7 +82,6 @@ export default function Footer() {
           </ul>
         </div>
       </div>
-
       <div className="sf-disclaimer">
         <strong>Disclaimer:</strong> StockStory is an information tool only. The
         reasons shown for price moves are picked automatically from recent
@@ -92,7 +89,6 @@ export default function Footer() {
         here is financial advice, and you cannot buy or sell anything on this
         site. Data may be delayed or incomplete.
       </div>
-
       <div className="sf-bottom">
         <p>
           &copy; {year} StockStory. Developed by Jeevan A. All rights reserved.
