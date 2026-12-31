@@ -2366,3 +2366,74 @@ html, body {
   line-height: 1.6;
   color: #6f6f6f;
 }
+body {
+  background-color: #121212;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+
+:is(.stock-card, .stock-detail, .ov-mover) {
+  background: #121212;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  max-width: none;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.6;
+  -webkit-mask-image: linear-gradient(to right, transparent 38%, #000 72%, #000 90%, transparent);
+  mask-image: linear-gradient(to right, transparent 38%, #000 72%, #000 90%, transparent);
+}
+
+.hero-backdrop svg {
+  display: block;
+  width: 200%;
+  max-width: none;
+  height: 100%;
+  animation: hero-drift 70s linear infinite;
+}
+
+.hero-line {
+  fill: none;
+  stroke: #E5A93C;
+  stroke-width: 2;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hero-area {
+  fill: #E5A93C;
+  fill-opacity: 0.07;
+}
+
+@keyframes hero-drift {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 760px) {
+  .hero-backdrop {
+    opacity: 0.3;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 70%);
+    mask-image: linear-gradient(to right, transparent, #000 70%);
+  }
+
+  .hero-backdrop svg {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-backdrop svg {
+    animation: none;
+  }
+}

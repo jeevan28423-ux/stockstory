@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { CATEGORIES, TRACKED_STOCKS } from "@/lib/constants";
+import HeroBackdrop from "./HeroBackdrop";
 
 const QUICK = [
   { label: "TCS", ticker: "TCS.NS" },
@@ -14,6 +15,7 @@ export default function Hero() {
 
   return (
     <section className="hero">
+      <HeroBackdrop />
       <p className="hero-eyebrow">Indian + US markets</p>
 
       <h1 className="hero-title">
