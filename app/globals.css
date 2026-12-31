@@ -1567,3 +1567,58 @@ a, button {
     animation: none;
   }
 }
+html, body {
+  max-width: 100%;
+}
+
+.container, main {
+  min-width: 0;
+  max-width: 100%;
+}
+
+:is(.stock-card, .stock-detail, .chart-wrap, .news-item, .news-list) {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.chart-wrap {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.chart-wrap canvas {
+  display: block;
+  width: 100% !important;
+  max-width: 100%;
+  height: 100% !important;
+}
+
+@media (max-width: 760px) {
+  :is(.stock-grid, .stocks-grid, .card-grid, .grid, .cards, .watchlist-grid, [class*="stock-grid"], [class*="card-grid"]) {
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100%;
+  }
+
+  :is(.stock-grid, .stocks-grid, .card-grid, .grid, .cards, .watchlist-grid, [class*="stock-grid"], [class*="card-grid"]) > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  .stock-card {
+    padding: 14px;
+  }
+
+  .stock-detail {
+    padding: 14px;
+  }
+
+  .chart-wrap {
+    height: 180px;
+  }
+
+  .stock-detail .chart-wrap {
+    height: 220px;
+  }
+}
