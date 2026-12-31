@@ -4,6 +4,7 @@ import Link from "next/link";
 const EXPLORE = [
   { label: "Popular stocks", href: "/" },
   { label: "My watchlist", href: "/watchlist" },
+  { label: "FAQ", href: "/faq" },
 ];
 
 const QUICK = [

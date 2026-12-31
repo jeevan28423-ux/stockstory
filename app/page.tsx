@@ -1,6 +1,13 @@
 import Link from "next/link";
 import { Suspense } from "react";
 import Dashboard from "@/components/Dashboard";
+import YearRange from "@/components/YearRange";
+import Hero from "@/components/Hero";
+import Glossary from "@/components/Glossary";
+import HowItWorks from "@/components/HowItWorks";
+import IndicesStrip from "@/components/IndicesStrip";
+import MarketMood from "@/components/MarketMood";
+import MarketSnapshot from "@/components/MarketSnapshot";
 import NewsFeed from "@/components/NewsFeed";
 import StockDetail from "@/components/StockDetail";
 import { TRACKED_STOCKS } from "@/lib/constants";
@@ -16,14 +23,42 @@ type PageProps = {
   searchParams: Promise<{ ticker?: string | string[] }>;
 };
 
-async function StocksSection() {
+function splitByAge<T extends { publishedAt: string }>(articles: T[]) {
+  const cutoff = Date.now() - LATEST_WINDOW_MS;
+  return {
+    latest: articles.filter((article) => Date.parse(article.publishedAt) >= cutoff),
+    earlier: articles.filter((article) => Date.parse(article.publishedAt) < cutoff),
+  };
+}
+
+async function StocksArea() {
   const { stocks, source } = await getStocks();
-  return <Dashboard stocks={stocks} source={source} />;
+  return (
+    <>
+      <section className="section">
+        <h2 className="section-title">Market Today</h2>
+        <MarketSnapshot stocks={stocks} />
+      </section>
+      <section className="section">
+        <h2 className="section-title">Popular Stocks</h2>
+        <Dashboard stocks={stocks} source={source} />
+      </section>
+      <section className="section">
+        <h2 className="section-title">Year Range Watch</h2>
+        <YearRange stocks={stocks} />
+      </section>
+    </>
+  );
 }
 
 async function NewsSection() {
   const { articles, source } = await getNewsArticles();
-  return <NewsFeed articles={articles} source={source} />;
+  return (
+    <>
+      <MarketMood articles={articles} />
+      <NewsFeed articles={articles} source={source} />
+    </>
+  );
 }
 
 async function StockDetailSection({ ticker }: { ticker: string }) {
@@ -48,7 +83,6 @@ async function StockDetailSection({ ticker }: { ticker: string }) {
   const target = TRACKED_STOCKS.find((item) => item.ticker === symbol) ?? stock;
   const articles = await getStockNewsHistory(target);
   const { latest, earlier } = splitByAge(articles);
-
   return <StockDetail stock={stock} latest={latest} earlier={earlier} />;
 }
 
@@ -62,7 +96,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       <section className="section">
         <Suspense
           key={ticker}
-          fallback={<p className="muted">Loading {ticker.toUpperCase()}…</p>}
+          fallback={<p className="muted">Loading {ticker.toUpperCase()}&hellip;</p>}
         >
           <StockDetailSection ticker={ticker} />
         </Suspense>
@@ -72,27 +106,37 @@ export default async function HomePage({ searchParams }: PageProps) {
 
   return (
     <>
-      <section className="section">
-        <h2 className="section-title">Popular Stocks</h2>
-        <Suspense fallback={<p className="muted">Loading stocks…</p>}>
-          <StocksSection />
-        </Suspense>
-      </section>
+      <Hero />
+      <Suspense fallback={null}>
+        <IndicesStrip />
+      </Suspense>
+
+      <Suspense
+        fallback={
+          <section className="section">
+            <p className="muted">Loading stocks&hellip;</p>
+          </section>
+        }
+      >
+        <StocksArea />
+      </Suspense>
 
       <section className="section">
         <h2 className="section-title">News &amp; Why It Moved</h2>
-        <Suspense fallback={<p className="muted">Loading news…</p>}>
+        <Suspense fallback={<p className="muted">Loading news&hellip;</p>}>
           <NewsSection />
         </Suspense>
       </section>
+
+      <section className="section">
+        <h2 className="section-title">How It Works</h2>
+        <HowItWorks />
+      </section>
+
+      <section className="section">
+        <h2 className="section-title">Stock Terms in Plain English</h2>
+        <Glossary />
+      </section>
     </>
   );
-}
-
-function splitByAge<T extends { publishedAt: string }>(articles: T[]) {
-  const cutoff = Date.now() - LATEST_WINDOW_MS;
-  return {
-    latest: articles.filter((article) => Date.parse(article.publishedAt) >= cutoff),
-    earlier: articles.filter((article) => Date.parse(article.publishedAt) < cutoff),
-  };
 }
