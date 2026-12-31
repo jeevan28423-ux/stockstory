@@ -2437,3 +2437,66 @@ body {
     animation: none;
   }
 }
+.hb {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.5;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+}
+
+.hb-svg {
+  position: absolute;
+  left: 0;
+  top: 10%;
+  width: 200%;
+  height: 80%;
+  animation: hb-scroll 70s linear infinite;
+  will-change: transform;
+}
+
+.hb-svg path {
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.hb-up { stroke: #22C55E; }
+.hb-down { stroke: #EF4444; }
+
+@keyframes hb-scroll {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 760px) {
+  .hb { opacity: 0.3; }
+  .hb-svg { animation: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hb-svg { animation: none; }
+}
+.hb {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 8%, #000 92%, transparent 100%);
+}
+
+.hb-grid {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 10%;
+  height: 80%;
+  background-image: linear-gradient(to bottom, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 100% 25%;
+  background-repeat: repeat-y;
+}
+
+.hb-svg path {
+  stroke-width: 1.5;
+}
