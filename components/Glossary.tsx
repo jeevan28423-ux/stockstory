@@ -1,11 +1,19 @@
-const TERMS = [
+"use client";
+
+import { useState } from "react";
+
+type Term = { term: string; text: string; tone?: "up" | "down" };
+
+const TERMS: Term[] = [
   {
     term: "Bullish",
     text: "News or a mood that suggests prices may rise. Shown in green.",
+    tone: "up",
   },
   {
     term: "Bearish",
     text: "News or a mood that suggests prices may fall. Shown in red.",
+    tone: "down",
   },
   {
     term: "Market cap",
@@ -34,14 +42,45 @@ const TERMS = [
 ];
 
 export default function Glossary() {
+  const [query, setQuery] = useState("");
+  const needle = query.trim().toLowerCase();
+  const items = needle
+    ? TERMS.filter(
+        (item) =>
+          item.term.toLowerCase().includes(needle) ||
+          item.text.toLowerCase().includes(needle),
+      )
+    : TERMS;
+
   return (
-    <dl className="gl-grid">
-      {TERMS.map((item) => (
-        <div key={item.term} className="gl-item">
-          <dt>{item.term}</dt>
-          <dd>{item.text}</dd>
-        </div>
-      ))}
-    </dl>
+    <div>
+      <input
+        type="search"
+        className="gl2-search"
+        value={query}
+        onChange={(event) => setQuery(event.target.value)}
+        placeholder="Search a term, e.g. cap"
+        aria-label="Search stock terms"
+      />
+      {items.length === 0 ? (
+        <p className="news-empty">No matching terms.</p>
+      ) : (
+        <dl className="gl2-grid">
+          {items.map((item) => (
+            <div key={item.term} className="gl2-card">
+              <dt className="gl2-term">
+                {item.term}
+                {item.tone && (
+                  <span className={`gl2-tag ${item.tone}`}>
+                    {item.tone === "up" ? "Up" : "Down"}
+                  </span>
+                )}
+              </dt>
+              <dd className="gl2-text">{item.text}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+    </div>
   );
 }

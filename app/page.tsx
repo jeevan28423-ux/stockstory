@@ -7,7 +7,8 @@ import Glossary from "@/components/Glossary";
 import HowItWorks from "@/components/HowItWorks";
 import IndicesStrip from "@/components/IndicesStrip";
 import MarketMood from "@/components/MarketMood";
-import MarketSnapshot from "@/components/MarketSnapshot";
+import MarketMap from "@/components/MarketMap";
+import TickerTape from "@/components/TickerTape";
 import MarketStatus from "@/components/MarketStatus";
 import NewsFeed from "@/components/NewsFeed";
 import StockDetail from "@/components/StockDetail";
@@ -45,9 +46,10 @@ async function StocksArea() {
   const { stocks, source } = await getStocks();
   return (
     <>
+      <TickerTape stocks={stocks} />
       <section className="section">
-        <h2 className="section-title">Market Today</h2>
-        <MarketSnapshot stocks={stocks} />
+        <h2 className="section-title">Market Map</h2>
+        <MarketMap stocks={stocks} />
       </section>
       <section className="section">
         <h2 className="section-title">Popular Stocks</h2>

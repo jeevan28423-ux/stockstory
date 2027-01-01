@@ -7,6 +7,10 @@ import NewsItem from "./NewsItem";
 import PillGroup from "./PillGroup";
 
 const PAGE_SIZE = 20;
+const DAY_MS = 24 * 60 * 60 * 1000;
+const ZONE = "Asia/Kolkata";
+
+const DAY_KEY = new Intl.DateTimeFormat("en-CA", { timeZone: ZONE });
 
 const FILTER_SENTIMENT: Record<NewsFilter, Sentiment | null> = {
   all: null,
@@ -29,9 +33,35 @@ type Props = {
   source: DataSource;
 };
 
+type Group = { label: string; items: NewsArticle[] };
+
+function dayLabel(publishedAt: string, todayKey: string, yesterdayKey: string) {
+  const key = DAY_KEY.format(new Date(publishedAt));
+  if (key === todayKey) return "Today";
+  if (key === yesterdayKey) return "Yesterday";
+  return "Earlier";
+}
+
+function groupByDay(articles: NewsArticle[], now: number): Group[] {
+  const todayKey = DAY_KEY.format(new Date(now));
+  const yesterdayKey = DAY_KEY.format(new Date(now - DAY_MS));
+  const groups: Group[] = [];
+  for (const article of articles) {
+    const label = dayLabel(article.publishedAt, todayKey, yesterdayKey);
+    const last = groups[groups.length - 1];
+    if (last && last.label === label) {
+      last.items.push(article);
+    } else {
+      groups.push({ label, items: [article] });
+    }
+  }
+  return groups;
+}
+
 export default function NewsFeed({ articles, source }: Props) {
   const [filter, setFilter] = useState<NewsFilter>(DEFAULT_NEWS_FILTER);
   const [visible, setVisible] = useState(PAGE_SIZE);
+  const [now] = useState(() => Date.now());
 
   const newestFirst = useMemo(
     () =>
@@ -60,6 +90,7 @@ export default function NewsFeed({ articles, source }: Props) {
     ? newestFirst.filter((article) => article.sentiment === wanted)
     : newestFirst;
   const shown = filtered.slice(0, visible);
+  const groups = groupByDay(shown, now);
 
   function selectFilter(next: NewsFilter) {
     setFilter(next);
@@ -73,7 +104,6 @@ export default function NewsFeed({ articles, source }: Props) {
           Live news is unavailable right now. Showing saved sample headlines.
         </p>
       )}
-
       <PillGroup
         label="News filter"
         className="news-pills"
@@ -83,17 +113,22 @@ export default function NewsFeed({ articles, source }: Props) {
         counts={counts}
         tones={TONES}
       />
-
-      <div key={filter} className="news-list">
+      <div key={filter} className="nf-list">
         {shown.length === 0 ? (
           <p className="news-empty">No headlines in this category right now.</p>
         ) : (
-          shown.map((article) => (
-            <NewsItem key={`${article.ticker}|${article.id}`} article={article} />
+          groups.map((group) => (
+            <section key={group.label} className="nf-group">
+              <h3 className="nf-day">{group.label}</h3>
+              <div className="nf-items">
+                {group.items.map((article) => (
+                  <NewsItem key={`${article.ticker}|${article.id}`} article={article} />
+                ))}
+              </div>
+            </section>
           ))
         )}
       </div>
-
       {filtered.length > visible && (
         <div className="more-row">
           <button
