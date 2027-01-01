@@ -2744,3 +2744,103 @@ body {
 .hero [class*="label"] {
   color: #5B7075 !important;
 }
+:where(header, .topbar, [class*="topbar"]) {
+  background: rgba(249, 250, 249, 0.9) !important;
+  border-bottom: 1px solid #C3D3D5 !important;
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  backdrop-filter: blur(14px) saturate(1.2);
+}
+
+:where(header, .topbar, [class*="topbar"])
+:is(span, a, label, p, strong, em, h1, h2, h3, h4) {
+  color: #1B2B2F !important;
+}
+
+:where(header, .topbar, [class*="topbar"]) span span {
+  color: #B7791F !important;
+}
+
+:where(header, .topbar, [class*="topbar"]) a:hover {
+  color: #2C6E7B !important;
+  background: rgba(44, 110, 123, 0.08) !important;
+}
+
+:where(header, .topbar, [class*="topbar"]) input {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border: 1px solid #C3D3D5 !important;
+  color: #1B2B2F !important;
+}
+
+:where(header, .topbar, [class*="topbar"]) input::placeholder {
+  color: #5B7075 !important;
+}
+
+:where(header, .topbar, [class*="topbar"]) input:focus {
+  border-color: #2C6E7B !important;
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(44, 110, 123, 0.15) !important;
+}
+
+:where(header, .topbar, [class*="topbar"])
+:is(ul, ol, [class*="dropdown"], [class*="result"], [class*="menu"], [class*="panel"]) {
+  background: rgba(255, 255, 255, 0.97) !important;
+  border-color: #C3D3D5 !important;
+}
+
+@media (max-width: 760px) {
+  :where(header, .topbar, [class*="topbar"]) {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  :where(header, .topbar, [class*="topbar"]) input {
+    font-size: 16px;
+  }
+}
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn) {
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  padding: 8px 16px !important;
+  border: 1px solid #C3D3D5 !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.8) !important;
+  color: #1B2B2F !important;
+  font-weight: 600 !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
+}
+
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn) :is(span, svg, [class*="star"], [class*="icon"]) {
+  color: #B7791F !important;
+  fill: currentColor;
+  transition: color 0.2s ease !important;
+}
+
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn):hover,
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn).active {
+  background: #1B2B2F !important;
+  border-color: #1B2B2F !important;
+  color: #F9FAF9 !important;
+}
+
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn):is(:hover, .active) :is(span, svg, [class*="star"], [class*="icon"]) {
+  color: #F2C266 !important;
+}
+
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn):active {
+  transform: scale(0.97);
+}
+
+:is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn):focus-visible {
+  outline: none !important;
+  box-shadow: 0 0 0 3px rgba(44, 110, 123, 0.25) !important;
+}
+
+@media (max-width: 760px) {
+  :is(header, .topbar, [class*="topbar"]) :is(a[href="/watchlist"], .watchlist-btn) {
+    padding: 7px 12px !important;
+    font-size: 13px !important;
+  }
+}
