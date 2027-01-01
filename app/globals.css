@@ -4525,3 +4525,45 @@ html body .sk-w90 { width: 90%; }
 @media (prefers-reduced-motion: reduce) {
   html body .sk { animation: none; }
 }
+:root {
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-6: 48px;
+  --color-ink: #1B2B2F;
+  --color-accent: #2C6E7B;
+  --color-brand: #0E9468;
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-mid: 240ms;
+}
+
+html body :is(a, button, input, select, textarea, [role="tab"], [tabindex]):focus-visible {
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+html body button:not(:disabled):active,
+html body a.ft-top:active,
+html body .star-btn:active {
+  transform: scale(0.96) !important;
+  transition-duration: 80ms !important;
+}
+
+@keyframes star-pop {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.35); }
+  100% { transform: scale(1); }
+}
+
+html body .star-btn.saved {
+  animation: star-pop var(--dur-mid) var(--ease-ui);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .star-btn.saved { animation: none; }
+  html body button:not(:disabled):active,
+  html body a.ft-top:active,
+  html body .star-btn:active { transform: none !important; }
+}
