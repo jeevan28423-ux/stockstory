@@ -3069,3 +3069,42 @@ header a[href="/"]:hover span,
 [class*="topbar"] a[href="/"]:hover span {
   color: #0B7A56 !important;
 }
+/* Brand text v2 */
+header [class*="brand"] span,
+header a[href="/"] span,
+[class*="topbar"] [class*="brand"] span,
+[class*="topbar"] a[href="/"] span,
+.sf-name span,
+header [class*="brand"]:hover span,
+header a[href="/"]:hover span,
+[class*="topbar"] [class*="brand"]:hover span,
+[class*="topbar"] a[href="/"]:hover span {
+  color: #000000 !important;
+}
+/* Brand text v3 */
+header [class*="brand"],
+header a[href="/"],
+[class*="topbar"] [class*="brand"],
+[class*="topbar"] a[href="/"],
+.sf-name {
+  color: #0E9468 !important;
+}
+
+header [class*="brand"]:hover,
+header a[href="/"]:hover,
+[class*="topbar"] [class*="brand"]:hover,
+[class*="topbar"] a[href="/"]:hover {
+  color: #0B7A56 !important;
+}
+
+header [class*="brand"] span,
+header a[href="/"] span,
+[class*="topbar"] [class*="brand"] span,
+[class*="topbar"] a[href="/"] span,
+.sf-name span,
+header [class*="brand"]:hover span,
+header a[href="/"]:hover span,
+[class*="topbar"] [class*="brand"]:hover span,
+[class*="topbar"] a[href="/"]:hover span {
+  color: #000000 !important;
+}
