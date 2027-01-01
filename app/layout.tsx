@@ -1,4 +1,3 @@
-import DotField from "@/components/DotField";
 import ScrollHideController from "@/components/ScrollHideController";
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, JetBrains_Mono, Bricolage_Grotesque } from "next/font/google";
@@ -54,7 +53,7 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={fontClasses}><DotField />
+      <body className={fontClasses}>
         <ScrollHideController />
         <TopBar />
         <main className="container">{children}</main>
