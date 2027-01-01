@@ -3034,3 +3034,38 @@ header :has(> .watchlist-btn)::after,
 :is([role="listbox"], [class*="search"] :is(ul, ol), [class*="dropdown"], [class*="suggest"]) :is([class*="ticker"], [class*="symbol"], [class*="exchange"], [class*="meta"], [class*="sub"], small) {
   color: #5B7075 !important;
 }
+/* Brand text */
+header [class*="brand"],
+header a[href="/"],
+[class*="topbar"] [class*="brand"],
+[class*="topbar"] a[href="/"],
+.sf-name {
+  color: #0F2B33 !important;
+  font-weight: 800 !important;
+  letter-spacing: -0.01em;
+  text-decoration: none !important;
+  background: transparent !important;
+}
+
+header [class*="brand"] span,
+header a[href="/"] span,
+[class*="topbar"] [class*="brand"] span,
+[class*="topbar"] a[href="/"] span,
+.sf-name span {
+  color: #0E9468 !important;
+}
+
+header [class*="brand"]:hover,
+header a[href="/"]:hover,
+[class*="topbar"] [class*="brand"]:hover,
+[class*="topbar"] a[href="/"]:hover {
+  background: transparent !important;
+  color: #0F2B33 !important;
+}
+
+header [class*="brand"]:hover span,
+header a[href="/"]:hover span,
+[class*="topbar"] [class*="brand"]:hover span,
+[class*="topbar"] a[href="/"]:hover span {
+  color: #0B7A56 !important;
+}
