@@ -3988,3 +3988,18 @@ html body .reason-pill.rp2:hover .rp-tag {
     transform: none;
   }
 }
+/* Dot field */
+html {
+  background: #E2ECE9 linear-gradient(135deg, #F9FAF9 0%, #E2ECE9 55%, #B8D0D8 100%) fixed !important;
+}
+html body {
+  background: transparent !important;
+}
+html body .dot-field {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  pointer-events: none;
+}
