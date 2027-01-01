@@ -3006,3 +3006,31 @@ header :has(> .watchlist-btn)::after,
   content: none !important;
   display: none !important;
 }
+/* Search dropdown light */
+:is([role="listbox"], [class*="search"] :is(ul, ol), [class*="dropdown"], [class*="suggest"]) {
+  background: #FFFFFF !important;
+  background-image: none !important;
+  border: 1px solid #C3D3D5 !important;
+  border-radius: 14px !important;
+  box-shadow: 0 10px 28px rgba(27, 43, 47, 0.14) !important;
+  color: #1B2B2F !important;
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+:is([role="listbox"], [class*="search"] :is(ul, ol), [class*="dropdown"], [class*="suggest"]) :is(li, a, button, div, span, strong) {
+  color: #1B2B2F !important;
+  border-color: #E2ECE9 !important;
+}
+
+:is([role="listbox"], [class*="search"] :is(ul, ol), [class*="dropdown"], [class*="suggest"]) :is(li, a, button, [role="option"]) {
+  background: transparent !important;
+}
+
+:is([role="listbox"], [class*="search"] :is(ul, ol), [class*="dropdown"], [class*="suggest"]) :is(li, a, button, [role="option"]):is(:hover, :focus-visible, [aria-selected="true"], .active, .is-active) {
+  background: rgba(44, 110, 123, 0.1) !important;
+}
+
+:is([role="listbox"], [class*="search"] :is(ul, ol), [class*="dropdown"], [class*="suggest"]) :is([class*="ticker"], [class*="symbol"], [class*="exchange"], [class*="meta"], [class*="sub"], small) {
+  color: #5B7075 !important;
+}
