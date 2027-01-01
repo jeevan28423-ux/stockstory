@@ -4289,3 +4289,39 @@ html.lenis, html.lenis body {
 .lenis.lenis-stopped {
   overflow: hidden;
 }
+/* Performance pass */
+html body {
+  background-image: none !important;
+  background-attachment: scroll !important;
+  background-color: #E2ECE9 !important;
+}
+html body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(0, 0, 0, 0.18) 1.2px, transparent 1.2px),
+    linear-gradient(135deg, #F9FAF9 0%, #E2ECE9 55%, #B8D0D8 100%);
+  background-size: 24px 24px, 100% 100%;
+  background-repeat: repeat, no-repeat;
+  transform: translateZ(0);
+}
+html body header.topbar.nb-bar {
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  background: rgba(249, 250, 249, 0.9) !important;
+}
+html body footer.ft {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(255, 255, 255, 0.85);
+}
+html body .tt-bar {
+  mask-image: none;
+  -webkit-mask-image: none;
+}
+html body .tt-track {
+  will-change: transform;
+}
