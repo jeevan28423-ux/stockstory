@@ -2710,3 +2710,37 @@ body {
 }
 
 .hb { opacity: 0.6; }
+.hero :is(h1, h2, p, a, span, div) {
+  color: #3F5459 !important;
+}
+
+.hero h1 {
+  color: #1B2B2F !important;
+}
+
+.hero h1 :is(span, em, strong) {
+  color: #2C6E7B !important;
+}
+
+.hero [class*="eyebrow"],
+.hero [class*="kicker"],
+.hero [class*="tag"] {
+  color: #2C6E7B !important;
+}
+
+.hero a {
+  color: #1B2B2F !important;
+  border-color: rgba(44, 110, 123, 0.45) !important;
+  background: transparent !important;
+}
+
+.hero a:hover {
+  color: #2C6E7B !important;
+  background: transparent !important;
+}
+
+.hero [class*="count"],
+.hero [class*="meta"],
+.hero [class*="label"] {
+  color: #5B7075 !important;
+}
