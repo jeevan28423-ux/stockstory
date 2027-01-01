@@ -1,11 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
+import MarketPulse from "./MarketPulse";
+import ScrollProgress from "./ScrollProgress";
 import SearchBar from "./SearchBar";
 import WatchlistLink from "./WatchlistLink";
 
 export default function TopBar() {
   return (
-    <header className="topbar">
+    <header className="topbar nb-bar">
       <Link href="/" className="brand" aria-label="StockStory home">
         <Image
           src="/logo-mark.png"
@@ -20,9 +22,11 @@ export default function TopBar() {
         </span>
       </Link>
       <SearchBar />
-      <nav className="topbar-right">
+      <nav className="topbar-right nb-right">
+        <MarketPulse variant="nav" />
         <WatchlistLink />
       </nav>
+      <ScrollProgress />
     </header>
   );
 }

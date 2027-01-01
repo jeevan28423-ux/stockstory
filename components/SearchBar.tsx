@@ -10,11 +10,11 @@ export default function SearchBar() {
   const [results, setResults] = useState<SearchResponse["results"]>([]);
   const [open, setOpen] = useState(false);
   const boxRef = useRef<HTMLDivElement>(null);
+  const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
     const trimmed = query.trim();
     if (!trimmed) return;
-
     const controller = new AbortController();
     const timer = setTimeout(async () => {
       try {
@@ -28,7 +28,6 @@ export default function SearchBar() {
         return;
       }
     }, 300);
-
     return () => {
       clearTimeout(timer);
       controller.abort();
@@ -45,6 +44,20 @@ export default function SearchBar() {
     return () => document.removeEventListener("mousedown", onClickOutside);
   }, []);
 
+  useEffect(() => {
+    function onShortcut(event: KeyboardEvent) {
+      if (event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey) return;
+      const target = event.target as HTMLElement | null;
+      const tag = target?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+      if (target?.isContentEditable) return;
+      event.preventDefault();
+      inputRef.current?.focus();
+    }
+    document.addEventListener("keydown", onShortcut);
+    return () => document.removeEventListener("keydown", onShortcut);
+  }, []);
+
   function select(symbol: string) {
     setOpen(false);
     setQuery("");
@@ -56,15 +69,20 @@ export default function SearchBar() {
   return (
     <div className="search" ref={boxRef}>
       <input
+        ref={inputRef}
         value={query}
         onChange={(event) => setQuery(event.target.value)}
         onKeyDown={(event) => {
-          if (event.key === "Escape") setOpen(false);
+          if (event.key === "Escape") {
+            setOpen(false);
+            event.currentTarget.blur();
+          }
         }}
         placeholder="Search stocks, e.g. TCS, Reliance, Apple"
         aria-label="Search stocks"
+        aria-keyshortcuts="/"
       />
-
+      <kbd className="nb-kbd" aria-hidden="true">/</kbd>
       {showDropdown && (
         <div className="search-dropdown">
           {results.map((result) => (
