@@ -4276,3 +4276,16 @@ html body footer.ft a.ft-top:focus-visible {
 @media (prefers-reduced-motion: reduce) {
   html body .nb-pulse-item.is-open .nb-pulse-dot { animation: none; }
 }
+/* Smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
