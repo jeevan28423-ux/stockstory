@@ -7,8 +7,8 @@ const HEIGHT = 400;
 const POINTS = 120;
 const STEP = TILE_WIDTH / POINTS;
 const TOTAL_WIDTH = TILE_WIDTH * 2;
-const UP_COLOR = "#22C55E";
-const DOWN_COLOR = "#EF4444";
+const UP_COLOR = "#15803D";
+const DOWN_COLOR = "#DC2626";
 
 function createRandom(seed: number) {
   let state = seed;

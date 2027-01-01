@@ -20,9 +20,9 @@ ChartJS.register(CategoryScale, LinearScale, PointElement, LineElement, Filler, 
 ChartJS.defaults.font.family = "Inter, system-ui, sans-serif";
 
 const COLORS: Record<Direction, string> = {
-  up: "#22C55E",
-  down: "#EF4444",
-  flat: "#8E8E8E",
+  up: "#15803D",
+  down: "#DC2626",
+  flat: "#5B7075",
 };
 
 type Props = {
@@ -66,11 +66,11 @@ export default function StockChart({ points, direction, timeframe, currency }: P
         legend: { display: false },
         tooltip: {
           displayColors: false,
-          backgroundColor: "#1A1A1A",
-          borderColor: "#2E2E2E",
+          backgroundColor: "#FFFFFF",
+          borderColor: "#C3D3D5",
           borderWidth: 1,
-          titleColor: "#8E8E8E",
-          bodyColor: "#EDEDED",
+          titleColor: "#5B7075",
+          bodyColor: "#1B2B2F",
           padding: 8,
           cornerRadius: 6,
           callbacks: {

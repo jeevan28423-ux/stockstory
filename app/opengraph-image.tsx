@@ -15,17 +15,17 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#121212",
-          borderLeft: "16px solid #E5A93C",
+          background: "linear-gradient(135deg, #F9FAF9 0%, #E2ECE9 55%, #B8D0D8 100%)",
+          borderLeft: "16px solid #B7791F",
         }}
       >
-        <div style={{ display: "flex", fontSize: 120, fontWeight: 800, color: "#EDEDED" }}>
-          Stock<span style={{ color: "#E5A93C" }}>Story</span>
+        <div style={{ display: "flex", fontSize: 120, fontWeight: 800, color: "#1B2B2F" }}>
+          Stock<span style={{ color: "#B7791F" }}>Story</span>
         </div>
-        <div style={{ marginTop: 24, fontSize: 40, color: "#8E8E8E" }}>
+        <div style={{ marginTop: 24, fontSize: 40, color: "#5B7075" }}>
           See how stocks moved, and the news that explains why.
         </div>
-        <div style={{ marginTop: 48, display: "flex", fontSize: 30, color: "#22C55E" }}>
+        <div style={{ marginTop: 48, display: "flex", fontSize: 30, color: "#15803D" }}>
           Indian + US markets
         </div>
       </div>
