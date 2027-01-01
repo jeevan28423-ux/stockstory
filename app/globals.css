@@ -3108,3 +3108,215 @@ header a[href="/"]:hover span,
 [class*="topbar"] a[href="/"]:hover span {
   color: #000000 !important;
 }
+/* Brand text v3 */
+header [class*="brand"],
+header a[href="/"],
+[class*="topbar"] [class*="brand"],
+[class*="topbar"] a[href="/"],
+.sf-name {
+  color: #0E9468 !important;
+}
+
+header [class*="brand"]:hover,
+header a[href="/"]:hover,
+[class*="topbar"] [class*="brand"]:hover,
+[class*="topbar"] a[href="/"]:hover {
+  color: #0B7A56 !important;
+}
+
+header [class*="brand"] span,
+header a[href="/"] span,
+[class*="topbar"] [class*="brand"] span,
+[class*="topbar"] a[href="/"] span,
+.sf-name span,
+header [class*="brand"]:hover span,
+header a[href="/"]:hover span,
+[class*="topbar"] [class*="brand"]:hover span,
+[class*="topbar"] a[href="/"]:hover span {
+  color: #000000 !important;
+}
+/* Brand text final */
+html body header.topbar a.brand span.brand-text,
+html body footer .sf-name {
+  color: #0E9468 !important;
+  -webkit-text-fill-color: #0E9468 !important;
+  background: none !important;
+}
+html body header.topbar a.brand span.brand-text > span,
+html body footer .sf-name > span {
+  color: #000000 !important;
+  -webkit-text-fill-color: #000000 !important;
+  background: none !important;
+}
+/* Pills light theme */
+html body .pill-group {
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid #C3D3D5 !important;
+  box-shadow: none !important;
+}
+html body .pill-group .chip {
+  background: transparent !important;
+  color: #3F5459 !important;
+  border-color: transparent !important;
+}
+html body .pill-group .chip:not(.active):hover {
+  background: rgba(44, 110, 123, 0.1) !important;
+  color: #1B2B2F !important;
+}
+html body .pill-group .pill-indicator,
+html body .pill-group:has(.chip[aria-pressed="true"]) .pill-indicator {
+  background: #2C6E7B !important;
+  border-color: #2C6E7B !important;
+  box-shadow: 0 2px 8px rgba(44, 110, 123, 0.25) !important;
+}
+html body .pill-group .chip.active,
+html body .pill-group .chip.active:hover,
+html body .pill-group .chip[aria-pressed="true"] {
+  background: transparent !important;
+  color: #FFFFFF !important;
+}
+html body .pill-group:has(.chip.active .pill-arrow-up) .pill-indicator {
+  background: #15803D !important;
+  border-color: #15803D !important;
+  box-shadow: 0 2px 8px rgba(21, 128, 61, 0.28) !important;
+}
+html body .pill-group:has(.chip.active .pill-arrow-down) .pill-indicator {
+  background: #DC2626 !important;
+  border-color: #DC2626 !important;
+  box-shadow: 0 2px 8px rgba(220, 38, 38, 0.28) !important;
+}
+html body .pill-group.news-pills:has(.chip[data-tone="up"][aria-pressed="true"]) .pill-indicator {
+  background: #15803D !important;
+  border-color: #15803D !important;
+}
+html body .pill-group.news-pills:has(.chip[data-tone="down"][aria-pressed="true"]) .pill-indicator {
+  background: #DC2626 !important;
+  border-color: #DC2626 !important;
+}
+html body .pill-group.news-pills .chip[data-tone="up"]:not(.active):hover {
+  background: rgba(21, 128, 61, 0.1) !important;
+  color: #15803D !important;
+}
+html body .pill-group.news-pills .chip[data-tone="down"]:not(.active):hover {
+  background: rgba(220, 38, 38, 0.1) !important;
+  color: #DC2626 !important;
+}
+html body .pill-arrow-up { color: #15803D !important; }
+html body .pill-arrow-down { color: #DC2626 !important; }
+html body .chip.active .pill-arrow-up,
+html body .chip.active .pill-arrow-down { color: #FFFFFF !important; }
+html body .pill-count {
+  background: rgba(27, 43, 47, 0.08) !important;
+  color: #3F5459 !important;
+}
+html body .chip.active .pill-count {
+  background: rgba(255, 255, 255, 0.25) !important;
+  color: #FFFFFF !important;
+}
+html body .reason-pill {
+  background: rgba(44, 110, 123, 0.08) !important;
+  color: #2C6E7B !important;
+  border: 1px solid rgba(44, 110, 123, 0.28) !important;
+  box-shadow: none !important;
+}
+html body .reason-pill:hover {
+  background: #2C6E7B !important;
+  color: #FFFFFF !important;
+  border-color: #2C6E7B !important;
+}
+/* Pills shape fix */
+html body .pill-group {
+  border-radius: 999px !important;
+  padding: 3px !important;
+}
+html body .pill-group .chip,
+html body .pill-group .pill-indicator {
+  border-radius: 999px !important;
+}
+/* News pills compact */
+html body .pill-group.news-pills {
+  display: inline-flex !important;
+  width: fit-content !important;
+  max-width: 100% !important;
+  align-self: flex-start !important;
+  gap: 0 !important;
+}
+html body .pill-group.news-pills .chip {
+  padding: 7px 14px !important;
+  gap: 6px !important;
+}
+/* Back to top light theme */
+html body footer .sf-bottom a.sf-top {
+  color: #2C6E7B !important;
+  -webkit-text-fill-color: #2C6E7B !important;
+  background: rgba(255, 255, 255, 0.75) !important;
+  border: 1px solid #C3D3D5 !important;
+  border-radius: 999px !important;
+  padding: 6px 14px !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+  text-decoration: none !important;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease !important;
+}
+html body footer .sf-bottom a.sf-top:hover,
+html body footer .sf-bottom a.sf-top:focus-visible {
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+  background: #2C6E7B !important;
+  border-color: #2C6E7B !important;
+  text-shadow: none !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+/* Stock card minimal */
+html body .stock-card .sc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+html body .stock-card .sc-price {
+  font-size: 1.55rem !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.02em;
+  color: #1B2B2F !important;
+  margin: 0 !important;
+}
+html body .stock-card .sc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+html body .stock-card .sc-chip span {
+  color: inherit !important;
+  font-size: inherit !important;
+}
+html body .stock-card .sc-chip .sc-tf {
+  opacity: 0.65;
+  font-weight: 500 !important;
+  margin-right: 2px;
+}
+html body .stock-card .sc-chip.up {
+  color: #15803D !important;
+  background: rgba(21, 128, 61, 0.1) !important;
+}
+html body .stock-card .sc-chip.down {
+  color: #DC2626 !important;
+  background: rgba(220, 38, 38, 0.1) !important;
+}
+html body .stock-card .sc-chip.flat {
+  color: #5B7075 !important;
+  background: rgba(27, 43, 47, 0.07) !important;
+}
+html body .stock-card .sc-sub {
+  margin-top: 3px;
+  font-size: 0.78rem;
+  color: #5B7075 !important;
+}
