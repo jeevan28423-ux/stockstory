@@ -4325,3 +4325,7 @@ html body .tt-bar {
 html body .tt-track {
   will-change: transform;
 }
+/* Buy stock menu names only */
+html body .bs-item {
+  grid-template-columns: 1fr auto;
+}
