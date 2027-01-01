@@ -3865,3 +3865,126 @@ html body .gl2-text {
   html body .hw-num { margin-top: 0; }
   html body .gl2-search { max-width: 100%; }
 }
+/* Pills innovative */
+html body .pill-group {
+  position: relative;
+}
+html body .pill-group .pill-indicator {
+  z-index: 0;
+}
+html body .pill-group .pill-indicator.ready {
+  transition:
+    transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    width 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    height 0.35s cubic-bezier(0.4, 0, 0.2, 1),
+    background 0.25s ease,
+    box-shadow 0.25s ease !important;
+}
+html body .pill-group .chip {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1), background 0.2s ease, transform 0.12s ease;
+}
+html body .pill-group .chip:active {
+  transform: scale(0.96);
+}
+html body .pill-group .chip:focus-visible {
+  outline: 2px solid #2C6E7B;
+  outline-offset: 2px;
+}
+
+html body .pill-mood {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+}
+html body .pill-mood::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+html body .pill-mood.up { color: #15803D !important; }
+html body .pill-mood.down { color: #DC2626 !important; }
+html body .pill-mood.flat { color: #9FB2B5 !important; }
+html body .chip.active .pill-mood { color: #FFFFFF !important; }
+
+html body .pg-seg .chip {
+  min-width: 42px;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.8rem;
+}
+
+html body .reason-pill.rp2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  padding: 5px 12px 5px 5px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+html body .rp-tag {
+  flex-shrink: 0;
+  padding: 2px 9px;
+  font-size: 0.64rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #FFFFFF !important;
+  background: #2C6E7B;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+html body .rp-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: inherit !important;
+}
+html body .rp-arrow {
+  flex-shrink: 0;
+  opacity: 0.7;
+  color: inherit !important;
+}
+html body .reason-pill.rp2:hover .rp-tag {
+  color: #2C6E7B !important;
+  background: #FFFFFF;
+}
+
+@media (max-width: 720px) {
+  html body .pill-group {
+    max-width: 100%;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  html body .pill-group::-webkit-scrollbar {
+    display: none;
+  }
+  html body .pill-group .chip {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body .pill-group .pill-indicator.ready,
+  html body .pill-group .chip,
+  html body .rp-tag {
+    transition: none !important;
+  }
+  html body .pill-group .chip:active {
+    transform: none;
+  }
+}
