@@ -6,12 +6,13 @@ import Hero from "@/components/Hero";
 import Glossary from "@/components/Glossary";
 import HowItWorks from "@/components/HowItWorks";
 import IndicesStrip from "@/components/IndicesStrip";
-import MarketMood from "@/components/MarketMood";
 import MarketMap from "@/components/MarketMap";
-import TickerTape from "@/components/TickerTape";
+import MarketMood from "@/components/MarketMood";
 import MarketStatus from "@/components/MarketStatus";
 import NewsFeed from "@/components/NewsFeed";
+import { DetailSkeleton, NewsSkeleton, StocksSkeleton } from "@/components/Skeletons";
 import StockDetail from "@/components/StockDetail";
+import TickerTape from "@/components/TickerTape";
 import { TRACKED_STOCKS } from "@/lib/constants";
 import { getNewsArticles, getStockNewsHistory } from "@/lib/news";
 import { getStockByTicker, getStocks } from "@/lib/stocks";
@@ -44,9 +45,13 @@ async function getPeers(symbol: string, category: StockCategoryId): Promise<Stoc
 
 async function StocksArea() {
   const { stocks, source } = await getStocks();
+  const tapeItems = stocks.map((stock) => ({
+    ticker: stock.ticker,
+    change: stock.dayChangePercent,
+  }));
   return (
     <>
-      <TickerTape stocks={stocks} />
+      <TickerTape items={tapeItems} />
       <section className="section">
         <h2 className="section-title">Market Map</h2>
         <MarketMap stocks={stocks} />
@@ -76,6 +81,7 @@ async function NewsSection() {
 async function StockDetailSection({ ticker }: { ticker: string }) {
   const symbol = ticker.toUpperCase();
   const stock = await getStockByTicker(symbol);
+
   if (!stock) {
     return (
       <div className="state-page">
@@ -90,11 +96,13 @@ async function StockDetailSection({ ticker }: { ticker: string }) {
       </div>
     );
   }
+
   const target = TRACKED_STOCKS.find((item) => item.ticker === symbol) ?? stock;
   const articles = await getStockNewsHistory(target);
   const { latest, earlier } = splitByAge(articles);
   const isTracked = TRACKED_STOCKS.some((item) => item.ticker === symbol);
   const peers = isTracked ? await getPeers(symbol, stock.category) : [];
+
   return (
     <StockDetail stock={stock} latest={latest} earlier={earlier} peers={peers} />
   );
@@ -108,10 +116,7 @@ export default async function HomePage({ searchParams }: PageProps) {
   if (ticker) {
     return (
       <section className="section">
-        <Suspense
-          key={ticker}
-          fallback={<p className="muted">Loading {ticker.toUpperCase()}&hellip;</p>}
-        >
+        <Suspense key={ticker} fallback={<DetailSkeleton label={ticker.toUpperCase()} />}>
           <StockDetailSection ticker={ticker} />
         </Suspense>
       </section>
@@ -128,7 +133,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       <Suspense
         fallback={
           <section className="section">
-            <p className="muted">Loading stocks&hellip;</p>
+            <StocksSkeleton />
           </section>
         }
       >
@@ -136,7 +141,7 @@ export default async function HomePage({ searchParams }: PageProps) {
       </Suspense>
       <section className="section">
         <h2 className="section-title">News &amp; Why It Moved</h2>
-        <Suspense fallback={<p className="muted">Loading news&hellip;</p>}>
+        <Suspense fallback={<NewsSkeleton />}>
           <NewsSection />
         </Suspense>
       </section>

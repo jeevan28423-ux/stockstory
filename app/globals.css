@@ -4457,3 +4457,71 @@ html body .bk-note {
   html body .bk-card,
   html body .bk-out { transition: none; }
 }
+/* Final touches */
+html body .tt-bar.tt-paused .tt-track {
+  animation-play-state: paused;
+}
+html body .pill-mood.flat { color: #5B7075 !important; }
+html body .watchlist-btn .watchlist-star,
+html body .star-btn.saved {
+  color: #0E9468 !important;
+}
+html body .watchlist-btn:hover .watchlist-star {
+  color: #FFFFFF !important;
+}
+
+html body .sk {
+  background: linear-gradient(90deg, rgba(27, 43, 47, 0.06) 25%, rgba(27, 43, 47, 0.12) 40%, rgba(27, 43, 47, 0.06) 65%);
+  background-size: 300% 100%;
+  border-radius: 10px;
+  animation: sk-shimmer 1.4s ease-in-out infinite;
+}
+@keyframes sk-shimmer {
+  from { background-position: 100% 50%; }
+  to { background-position: 0 50%; }
+}
+html body .sk-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+html body .sk-strip { height: 38px; border-radius: 999px; }
+html body .sk-title { width: 140px; height: 14px; margin-top: 10px; }
+html body .sk-filter { width: min(420px, 100%); height: 38px; border-radius: 999px; }
+html body .sk-mood { height: 96px; border-radius: 14px; }
+html body .sk-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(104px, 1fr));
+  gap: 8px;
+}
+html body .sk-tile { height: 58px; }
+html body .sk-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 14px;
+}
+html body .sk-news {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+html body .sk-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid #C3D3D5;
+  border-radius: 14px;
+}
+html body .sk-line { height: 12px; }
+html body .sk-price { width: 45%; height: 26px; }
+html body .sk-chart { height: 90px; }
+html body .sk-chart.sk-tall { height: 180px; }
+html body .sk-w40 { width: 40%; }
+html body .sk-w50 { width: 50%; }
+html body .sk-w70 { width: 70%; }
+html body .sk-w90 { width: 90%; }
+@media (prefers-reduced-motion: reduce) {
+  html body .sk { animation: none; }
+}

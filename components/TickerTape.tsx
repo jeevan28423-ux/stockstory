@@ -1,9 +1,16 @@
+"use client";
+
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { formatPercent, getDirection } from "@/lib/format";
-import type { Stock } from "@/lib/types";
+
+type Item = {
+  ticker: string;
+  change: number;
+};
 
 type Props = {
-  stocks: Stock[];
+  items: Item[];
 };
 
 function shortSymbol(ticker: string) {
@@ -16,20 +23,20 @@ function arrowFor(direction: string) {
   return "\u2013";
 }
 
-function Items({ stocks, hidden }: Props & { hidden?: boolean }) {
+function Items({ items, hidden }: Props & { hidden?: boolean }) {
   return (
     <ul className="tt-list" aria-hidden={hidden || undefined}>
-      {stocks.map((stock) => {
-        const direction = getDirection(stock.dayChangePercent);
+      {items.map((item) => {
+        const direction = getDirection(item.change);
         return (
-          <li key={stock.ticker} className="tt-item">
+          <li key={item.ticker} className="tt-item">
             <Link
-              href={`/?ticker=${encodeURIComponent(stock.ticker)}`}
+              href={`/?ticker=${encodeURIComponent(item.ticker)}`}
               tabIndex={hidden ? -1 : undefined}
             >
-              <span className="tt-symbol">{shortSymbol(stock.ticker)}</span>
+              <span className="tt-symbol">{shortSymbol(item.ticker)}</span>
               <span className={`tt-change ${direction}`}>
-                {arrowFor(direction)} {formatPercent(stock.dayChangePercent)}
+                {arrowFor(direction)} {formatPercent(item.change)}
               </span>
             </Link>
           </li>
@@ -39,13 +46,28 @@ function Items({ stocks, hidden }: Props & { hidden?: boolean }) {
   );
 }
 
-export default function TickerTape({ stocks }: Props) {
-  if (stocks.length === 0) return null;
+export default function TickerTape({ items }: Props) {
+  const barRef = useRef<HTMLDivElement>(null);
+  const empty = items.length === 0;
+
+  useEffect(() => {
+    const bar = barRef.current;
+    if (empty || !bar) return;
+    const observer = new IntersectionObserver((entries) => {
+      const entry = entries[entries.length - 1];
+      bar.classList.toggle("tt-paused", !entry.isIntersecting);
+    });
+    observer.observe(bar);
+    return () => observer.disconnect();
+  }, [empty]);
+
+  if (empty) return null;
+
   return (
-    <div className="tt-bar" role="region" aria-label="Live market ticker">
+    <div ref={barRef} className="tt-bar" role="region" aria-label="Live market ticker">
       <div className="tt-track">
-        <Items stocks={stocks} />
-        <Items stocks={stocks} hidden />
+        <Items items={items} />
+        <Items items={items} hidden />
       </div>
     </div>
   );

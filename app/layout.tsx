@@ -65,3 +65,5 @@ export default function RootLayout({
     </html>
   );
 }
+
+export const viewport = { themeColor: "#E2ECE9" };

@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import {
   CategoryScale,
   Chart as ChartJS,
@@ -34,6 +34,25 @@ type Props = {
 
 export default function StockChart({ points, direction, timeframe, currency }: Props) {
   const color = COLORS[direction];
+  const [visible, setVisible] = useState(false);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const empty = points.length < 2;
+
+  useEffect(() => {
+    const element = wrapRef.current;
+    if (empty || !element) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          setVisible(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "200px" },
+    );
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, [empty]);
 
   const data = useMemo<ChartData<"line">>(
     () => ({
@@ -86,13 +105,13 @@ export default function StockChart({ points, direction, timeframe, currency }: P
     [currency],
   );
 
-  if (points.length < 2) {
+  if (empty) {
     return <p className="chart-empty muted">Chart unavailable</p>;
   }
 
   return (
-    <div className="chart-wrap">
-      <Line data={data} options={options} />
+    <div ref={wrapRef} className="chart-wrap">
+      {visible && <Line data={data} options={options} />}
     </div>
   );
 }
