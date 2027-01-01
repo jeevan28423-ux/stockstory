@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BuyStockSection from "./BuyStockSection";
 import MarketPulse from "./MarketPulse";
 
 const EXPLORE = [
@@ -23,6 +24,7 @@ export default function Footer() {
   return (
     <footer className="ft">
       <div className="ft-inner">
+        <BuyStockSection />
         <div className="ft-main">
           <div className="ft-brand">
             <div className="ft-brandrow">

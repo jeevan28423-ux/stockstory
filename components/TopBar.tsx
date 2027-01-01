@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import BuyStockMenu from "./BuyStockMenu";
 import MarketPulse from "./MarketPulse";
 import ScrollProgress from "./ScrollProgress";
 import SearchBar from "./SearchBar";
@@ -25,7 +24,6 @@ export default function TopBar() {
       <SearchBar />
       <nav className="topbar-right nb-right">
         <MarketPulse variant="nav" />
-        <BuyStockMenu />
         <WatchlistLink />
       </nav>
       <ScrollProgress />
